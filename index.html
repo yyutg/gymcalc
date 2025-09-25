@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Лучший сайт для рассчета тренировочных программ"/>
+    <meta name="keywords" content="Расчет, Программа тренировок, Верхошанский, Пиковый цикл, Расчитать программу, Тренировки"/>
+    <title>Пиковый цикл Верхошанского</title>
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2980b9;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --background: #f9f9f9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            padding: 0 20px;
+            text-align: center;
+        }
+        
+        .input-section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+        
+        label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        
+        input, select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+        
+        button:hover {
+            background-color: var(--secondary);
+        }
+        
+        .program-container {
+            display: none;
+            margin-top: 30px;
+        }
+        
+        .week-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+        
+        .week-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--light);
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .note {
+            background-color: #fff8e1;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .exercise-info {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f8ff;
+            border-radius: 5px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .exercise-info h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .input-section {
+                padding: 15px;
+            }
+            
+            th, td {
+                padding: 8px 10px;
+                font-size: 14px;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .week-header {
+                font-size: 1.1rem;
+                padding: 10px;
+            }
+            
+            input, select {
+                padding: 10px;
+            }
+            
+            button {
+                padding: 10px 20px;
+            }
+        }
+
+        .donate-section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-top: 40px;
+            border-top: 3px solid var(--accent);
+        }
+
+        .donate-section h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .donate-section p {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .donate-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .donate-method {
+            flex: 1;
+            min-width: 250px;
+            background-color: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .donate-method h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        .donate-info {
+            font-weight: bold;
+            color: var(--dark);
+            word-break: break-all;
+        }
+
+        @media (max-width: 600px) {
+            .donate-methods {
+                flex-direction: column;
+            }
+            
+            .donate-method {
+                min-width: 100%;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Программы тренировок</h1>
+        <p>Подберите программу для нужной группы мышц</p>
+    </header>
+    
+    <div class="description">
+        <p>Выберите группу мышц, которую хотите тренировать, и получите подходящую программу тренировок.</p>
+    </div>
+    
+    <div class="input-section">
+        <div class="input-group">
+            <label for="muscle-group">Выберите группу мышц:</label>
+            <select id="muscle-group">
+                <option value="">-- Выберите мышцу --</option>
+                <option value="chest">Грудь(Пиковый цикл Верхошанского)</option>
+                <option value="back">Спина</option>
+                <option value="legs">Ноги</option>
+                <option value="shoulders">Плечи</option>
+                <option value="arms">Руки (бицепс/трицепс)</option>
+                <option value="abs">Пресс</option>
+            </select>
+        </div>
+        
+        <div class="input-group" id="max-weight-group" style="display: none;">
+            <label for="max-weight">Ваш разовый максимум (кг):</label>
+            <input type="number" id="max-weight" min="20" step="0.5" placeholder="Например, 100">
+        </div>
+        
+        <button id="calculate-btn">Показать программу</button>
+    </div>
+    
+    <div class="program-container" id="program-container">
+        <div class="exercise-info" id="exercise-info"></div>
+        <div id="program-weeks"></div>
+    </div>
+    
+    <script>
+        // Показываем поле для ввода максимума только для жима лежа
+        document.getElementById('muscle-group').addEventListener('change', function() {
+            const maxWeightGroup = document.getElementById('max-weight-group');
+            if (this.value === 'chest') {
+                maxWeightGroup.style.display = 'flex';
+            } else {
+                maxWeightGroup.style.display = 'none';
+            }
+        });
+        
+        document.getElementById('calculate-btn').addEventListener('click', function() {
+            const muscleGroup = document.getElementById('muscle-group').value;
+            
+            if (!muscleGroup) {
+                alert('Пожалуйста, выберите группу мышц');
+                return;
+            }
+            
+            if (muscleGroup === 'chest') {
+                const maxWeight = parseFloat(document.getElementById('max-weight').value);
+                
+                if (isNaN(maxWeight) || maxWeight <= 0) {
+                    alert('Пожалуйста, введите корректное значение вашего максимума');
+                    return;
+                }
+                
+                generateChestProgram(maxWeight);
+            } else {
+                generateProgram(muscleGroup);
+            }
+            
+            document.getElementById('program-container').style.display = 'block';
+            
+            // Прокрутка к результатам
+            document.getElementById('program-container').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        function generateProgram(muscleGroup) {
+            const weeksContainer = document.getElementById('program-weeks');
+            weeksContainer.innerHTML = '';
+            
+            const exerciseInfo = document.getElementById('exercise-info');
+            exerciseInfo.innerHTML = '';
+            
+            // Описание упражнений для каждой группы мышц
+            const exercises = {
+                'back': {
+                    title: 'Программа для тренировки спины',
+                    description: 'Эта программа направлена на развитие всех мышц спины: широчайших, трапециевидных, ромбовидных и разгибателей позвоночника.',
+                    exercises: [
+                        'Подтягивания широким хватом - 4 подхода по 8-12 повторений',
+                        'Тяга штанги в наклоне - 4 подхода по 8-10 повторений',
+                        'Тяга гантели одной рукой - 3 подхода по 10-12 повторений на каждую руку',
+                        'Горизонтальная тяга в тренажере - 3 подхода по 10-12 повторений',
+                        'Гиперэкстензия - 3 подхода по 12-15 повторений'
+                    ]
+                },
+                'legs': {
+                    title: 'Программа для тренировки ног',
+                    description: 'Комплексная проработка всех мышц ног: квадрицепсов, бицепсов бедер, ягодичных и икроножных.',
+                    exercises: [
+                        'Приседания со штангой - 4 подхода по 8-10 повторений',
+                        'Жим ногами в тренажере - 3 подхода по 10-12 повторений',
+                        'Выпады с гантелями - 3 подхода по 10-12 повторений на каждую ногу',
+                        'Сгибания ног лежа - 3 подхода по 10-12 повторений',
+                        'Подъемы на носки стоя - 4 подхода по 15-20 повторений'
+                    ]
+                },
+                'shoulders': {
+                    title: 'Программа для тренировки плеч',
+                    description: 'Программа для развития дельтовидных мышц с акцентом на все пучки: передний, средний и задний.',
+                    exercises: [
+                        'Жим штанги с груди стоя - 4 подхода по 8-10 повторений',
+                        'Махи гантелями в стороны - 3 подхода по 10-12 повторений',
+                        'Подъемы гантелей перед собой - 3 подхода по 10-12 повторений',
+                        'Тяга штанги к подбородку - 3 подхода по 10-12 повторений',
+                        'Разведения в наклоне - 3 подхода по 10-12 повторений'
+                    ]
+                },
+                'arms': {
+                    title: 'Программа для тренировки рук',
+                    description: 'Программа для развития бицепсов и трицепсов с использованием базовых и изолирующих упражнений.',
+                    exercises: [
+                        'Подъем штанги на бицепс - 4 подхода по 8-10 повторений',
+                        'Жим узким хватом - 4 подхода по 8-10 повторений',
+                        'Подъем гантелей на бицепс "молот" - 3 подхода по 10-12 повторений',
+                        'Французский жим лежа - 3 подхода по 10-12 повторений',
+                        'Отжимания на брусьях с акцентом на трицепс - 3 подхода до отказа'
+                    ]
+                },
+                'abs': {
+                    title: 'Программа для тренировки пресса',
+                    description: 'Комплекс упражнений для проработки всех отделов мышц живота: прямых, косых и поперечных.',
+                    exercises: [
+                        'Подъемы ног в висе - 3 подхода по 12-15 повторений',
+                        'Скручивания на наклонной скамье - 3 подхода по 15-20 повторений',
+                        'Планка - 3 подхода по 60 секунд',
+                        'Боковые скручивания - 3 подхода по 12-15 повторений на каждую сторону',
+                        'Вакуум живота - 3 подхода по 30 секунд'
+                    ]
+                }
+            };
+            
+            // Заполняем информацию об упражнениях
+            if (exercises[muscleGroup]) {
+                const info = exercises[muscleGroup];
+                exerciseInfo.innerHTML = `
+                    <h3>${info.title}</h3>
+                    <p>${info.description}</p>
+                    <h4>Рекомендуемые упражнения:</h4>
+                    <ul>
+                        ${info.exercises.map(ex => `<li>${ex}</li>`).join('')}
+                    </ul>
+                `;
+            }
+        }
+        
+        function generateChestProgram(maxWeight) {
+            const weeksContainer = document.getElementById('program-weeks');
+            weeksContainer.innerHTML = '';
+            
+            const exerciseInfo = document.getElementById('exercise-info');
+            exerciseInfo.innerHTML = `
+                <h3>Пиковый цикл Верхошанского для жима лежа</h3>
+                <p>Эта программа основана на методике известного советского тренера Юрия Верхошанского и предназначена для достижения пика силы в жиме лежа за 6 недель.</p>
+                <p><strong>Ваш текущий максимум:</strong> ${maxWeight} кг</p>
+            `;
+            
+            // Программа на 6 недель для жима лежа
+            const program = [
+                { // Неделя 1
+                    trainings: [
+                        [
+                            { percent: 0.45, reps: '8-10' },
+                            { percent: 0.55, reps: '6-8' },
+                            { percent: 0.65, reps: '6' },
+                            { percent: 0.65, reps: '6' },
+                            { percent: 0.65, reps: '6' },
+                            { percent: 0.65, reps: '6' }
+                        ],
+                        [
+                            { percent: 0.45, reps: '8-10' },
+                            { percent: 0.55, reps: '6-8' },
+                            { percent: 0.65, reps: '5' },
+                            { percent: 0.75, reps: '5' },
+                            { percent: 0.80, reps: '5' },
+                            { percent: 0.80, reps: '5' },
+                            { percent: 0.80, reps: '5' },
+                            { percent: 0.75, reps: '5' },
+                            { percent: 0.65, reps: '6-8' },
+                            { percent: 0.525, reps: '8-12' }
+                        ]
+                    ]
+                },
+                { // Неделя 2
+                    trainings: [
+                        [
+                            { percent: 0.45, reps: '8-10' },
+                            { percent: 0.55, reps: '6-8' },
+                            { percent: 0.65, reps: '6' },
+                            { percent: 0.70, reps: '5' },
+                            { percent: 0.725, reps: '5' },
+                            { percent: 0.725, reps: '5' }
+                        ],
+                        [
+                            { percent: 0.45, reps: '8-10' },
+                            { percent: 0.55, reps: '6-8' },
+                            { percent: 0.65, reps: '5' },
+                            { percent: 0.75, reps: '4' },
+                            { percent: 0.80, reps: '4' },
+                            { percent: 0.85, reps: '4' },
+                            { percent: 0.85, reps: '4' },
+                            { percent: 0.85, reps: '4' },
+                            { percent: 0.80, reps: '5' },
+                            { percent: 0.70, reps: '6-8' }
+                        ]
+                    ]
+                },
+                { // Неделя 3
+                    trainings: [
+                        [
+                            { percent: 0.45, reps: '8-10' },
+                            { percent: 0.55, reps: '6-8' },
+                            { percent: 0.65, reps: '5' },
+                            { percent: 0.70, reps: '4' },
+                            { percent: 0.75, reps: '3' },
+                            { percent: 0.775, reps: '3' },
+                            { percent: 0.80, reps: '3' }
+                        ],
+                        [
+                            { percent: 0.45, reps: '8-10' },
+                            { percent: 0.55, reps: '6-8' },
+                            { percent: 0.65, reps: '5' },
+                            { percent: 0.75, reps: '4' },
+                            { percent: 0.85, reps: '3' },
+                            { percent: 0.90, reps: '3' },
+                            { percent: 0.90, reps: '3' },
+                            { percent: 0.80, reps: '5' },
+                            { percent: 0.575, reps: '6-10' }
+                        ]
+                    ]
+                },
+                { // Неделя 4
+                    trainings: [
+                        [
+                            { percent: 0.45, reps: '8-10' },
+                            { percent: 0.55, reps: '6-8' },
+                            { percent: 0.65, reps: '5' },
+                            { percent: 0.75, reps: '4' },
+                            { percent: 0.825, reps: '3' },
+                            { percent: 0.825, reps: '3' }
+                        ],
+                        [
+                            { percent: 0.45, reps: '8-10' },
+                            { percent: 0.55, reps: '6-8' },
+                            { percent: 0.65, reps: '5' },
+                            { percent: 0.75, reps: '4' },
+                            { percent: 0.85, reps: '2' },
+                            { percent: 0.90, reps: '2' },
+                            { percent: 0.95, reps: '2' },
+                            { percent: 0.75, reps: '4-6' }
+                        ]
+                    ]
+                },
+                { // Неделя 5
+                    trainings: [
+                        [
+                            { percent: 0.45, reps: '8-10' },
+                            { percent: 0.55, reps: '6-8' },
+                            { percent: 0.65, reps: '5' },
+                            { percent: 0.75, reps: '5' },
+                            { percent: 0.75, reps: '5' }
+                        ],
+                        [
+                            { percent: 0.45, reps: '8-10' },
+                            { percent: 0.55, reps: '6-8' },
+                            { percent: 0.65, reps: '5' },
+                            { percent: 0.75, reps: '3' },
+                            { percent: 0.80, reps: '3' },
+                            { percent: 0.85, reps: '2' }
+                        ]
+                    ]
+                },
+                { // Неделя 6
+                    trainings: [
+                        [
+                            { percent: 0.45, reps: '8-10' },
+                            { percent: 0.55, reps: '6-8' },
+                            { percent: 0.65, reps: '5' },
+                            { percent: 0.75, reps: '3' },
+                            { percent: 0.80, reps: '2' },
+                            { percent: 0.80, reps: '2' }
+                        ],
+                        [
+                            { percent: 0.45, reps: '8-10' },
+                            { percent: 0.55, reps: '6-8' },
+                            { percent: 0.65, reps: '5' },
+                            { percent: 0.75, reps: '3' },
+                            { percent: 0.85, reps: '2' },
+                            { percent: 0.90, reps: '1' },
+                            { percent: 0.95, reps: '1' },
+                            { percent: 1.00, reps: '1' },
+                            { percent: 1.02, reps: '1' },
+                            { percent: 1.05, reps: '1' }
+                        ]
+                    ]
+                }
+            ];
+            
+            // Генерация HTML для каждой недели
+            program.forEach((week, weekIndex) => {
+                const weekElement = document.createElement('div');
+                weekElement.className = 'week-container';
+                
+                const weekHeader = document.createElement('div');
+                weekHeader.className = 'week-header';
+                weekHeader.textContent = `Неделя ${weekIndex + 1}`;
+                weekElement.appendChild(weekHeader);
+                
+                const table = document.createElement('table');
+                
+                // Заголовок таблицы
+                const thead = document.createElement('thead');
+                const headerRow = document.createElement('tr');
+                
+                const emptyHeader = document.createElement('th');
+                emptyHeader.textContent = '';
+                headerRow.appendChild(emptyHeader);
+                
+                const training1Header = document.createElement('th');
+                training1Header.textContent = 'Тренировка 1';
+                headerRow.appendChild(training1Header);
+                
+                const training2Header = document.createElement('th');
+                training2Header.textContent = 'Тренировка 2';
+                headerRow.appendChild(training2Header);
+                
+                thead.appendChild(headerRow);
+                table.appendChild(thead);
+                
+                // Тело таблицы
+                const tbody = document.createElement('tbody');
+                
+                // Определяем максимальное количество подходов для выравнивания строк
+                const maxSets = Math.max(
+                    week.trainings[0].length,
+                    week.trainings[1].length
+                );
+                
+                for (let i = 0; i < maxSets; i++) {
+                    const row = document.createElement('tr');
+                    
+                    const setCell = document.createElement('td');
+                    setCell.textContent = `Подход ${i + 1}`;
+                    row.appendChild(setCell);
+                    
+                    // Тренировка 1
+                    const training1Cell = document.createElement('td');
+                    if (i < week.trainings[0].length) {
+                        const training = week.trainings[0][i];
+                        const weight = Math.round(maxWeight * training.percent * 10) / 10;
+                        training1Cell.textContent = `${weight} кг × ${training.reps}`;
+                    }
+                    row.appendChild(training1Cell);
+                    
+                    // Тренировка 2
+                    const training2Cell = document.createElement('td');
+                    if (i < week.trainings[1].length) {
+                        const training = week.trainings[1][i];
+                        const weight = Math.round(maxWeight * training.percent * 10) / 10;
+                        training2Cell.textContent = `${weight} кг × ${training.reps}`;
+                    }
+                    row.appendChild(training2Cell);
+                    
+                    tbody.appendChild(row);
+                }
+                
+                table.appendChild(tbody);
+                weekElement.appendChild(table);
+                weeksContainer.appendChild(weekElement);
+            });
+            
+            // Добавляем примечание для жима лежа
+            const note = document.createElement('div');
+            note.className = 'note';
+            note.innerHTML = `
+                <p><strong>Примечание:</strong> В первые 2-3 недели вы, возможно, будете чувствовать себя одураченным из-за невысоких нагрузок. Поймите, не отдельные тренировки, а только весь шестинедельный цикл взрастит вашу силу. Будьте уверены, все рассчитано исключительно точно! Сдерживайте себя, если вам кажется, что можно сделать больше.</p>
+            `;
+            weeksContainer.appendChild(note);
+        }
+    </script>
+    <script>
+// Добавляем кнопки копирования для реквизитов
+document.querySelectorAll('.donate-info').forEach(item => {
+    const copyBtn = document.createElement('button');
+    copyBtn.textContent = 'Копировать';
+    copyBtn.className = 'copy-btn';
+    copyBtn.style.marginLeft = '10px';
+    copyBtn.style.padding = '2px 8px';
+    copyBtn.style.fontSize = '12px';
+    copyBtn.style.borderRadius = '3px';
+    copyBtn.style.backgroundColor = 'var(--primary)';
+    copyBtn.style.color = 'white';
+    copyBtn.style.border = 'none';
+    copyBtn.style.cursor = 'pointer';
+    
+    copyBtn.addEventListener('click', () => {
+        const textToCopy = item.textContent;
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            copyBtn.textContent = 'Скопировано!';
+            setTimeout(() => {
+                copyBtn.textContent = 'Копировать';
+            }, 2000);
+        });
+    });
+    
+    item.parentNode.insertBefore(copyBtn, item.nextSibling);
+});
+</script>
+</body>
+<!-- Раздел донатов -->
+<div class="donate-section">
+    <h2>Поддержать проект</h2>
+    <p>Если вам нравится этот проект, вы можете поддержать его развитие:</p>
+    
+    <div class="donate-methods">
+        
+        <div class="donate-method">
+            <h3>Донат</h3>
+            <p>Сылка: <span class="donate-info">https://www.donationalerts.com/r/loliksssss</span></p>
+        </div>
+        
+        <div class="donate-method">
+            <h3>Криптовалюта</h3>
+            <p>USDT (TRC20): <span class="donate-info">TXTGuXKhygxNxAtikYQ5g8T1Kd3N3vkSmv</span></p>
+        </div>
+    </div>
+    
+    <div class="disclaimer">
+        <small>Пожертвования осуществляются добровольно и не возвращаются. 
+        Средства используются на развитие проекта. Не является публичной офертой.</small>
+    </div>
+</div>
+</html>
